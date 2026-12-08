@@ -67,11 +67,14 @@ reverse proxy's access log may record an already-spent ticket.
   | Distro | Packages |
   |---|---|
   | Debian / Ubuntu | `tigervnc-standalone-server xfce4-panel xfwm4 xfdesktop4 xfce4-settings xfce4-terminal dbus-x11 x11-xserver-utils x11-utils xauth fonts-dejavu-core` |
-  | Fedora | `tigervnc-x11-server xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal dbus-daemon xsetroot xset xdpyinfo xprop xorg-x11-xauth setxkbmap dejavu-sans-fonts` |
+  | Fedora | `tigervnc-server-minimal xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal dbus-daemon xsetroot xset xdpyinfo xprop xorg-x11-xauth setxkbmap dejavu-sans-fonts` (on Fedora 43+ the first name resolves through the rename to `tigervnc-x11-server`) |
   | Arch | `tigervnc xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal xorg-xsetroot xorg-xset xorg-xdpyinfo xorg-xprop xorg-xauth xorg-setxkbmap ttf-dejavu` |
 
-  On Fedora the `Xvnc` binary is in `tigervnc-x11-server` (not
-  `tigervnc-server-minimal`) and `dbus-run-session` comes from `dbus-daemon`.
+  On Fedora the `Xvnc` binary is in `tigervnc-server-minimal` through Fedora 42; Fedora 43 renamed
+  that package to `tigervnc-x11-server` (TigerVNC 1.16) and installing the old name resolves
+  through the rename to the new one — verified on Fedora 41 and in a `fedora:43` container — so
+  one line covers Fedora 41/42/43+ and Amazon Linux 2023, where only the old name exists.
+  `dbus-run-session` comes from `dbus-daemon`.
   Deliberately **not** the `xfce4` metapackage: it pulls in the screensaver,
   power manager and polkit agent that lock or prompt a headless desktop.
 - [Computer Use](./computer-use.md) enabled for the agent (cua-driver installed).

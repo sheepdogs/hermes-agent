@@ -64,7 +64,12 @@ PACKAGES = {
     "apt": ["tigervnc-standalone-server", "xfce4-panel", "xfwm4", "xfdesktop4", "xfce4-settings",
             "xfce4-terminal", "dbus-x11", "x11-xserver-utils", "x11-utils", "x11-xkb-utils", "xauth",
             "fonts-dejavu-core"],
-    "dnf": ["tigervnc-x11-server", "xfce4-panel", "xfwm4", "xfdesktop", "xfce4-settings",
+    # Fedora 43 renamed the Xvnc package to tigervnc-x11-server; tigervnc-server-minimal is the name
+    # that resolves everywhere dnf runs — the real package on Fedora <= 42 and Amazon Linux 2023,
+    # and on Fedora 43+ dnf resolves it through the rename's Obsoletes to tigervnc-x11-server
+    # (verified in fedora:43: installs tigervnc-x11-server-1.16.2, Xvnc present). The new name alone
+    # breaks Fedora <= 42 / AL2023, and dnf5 refuses the whole transaction on one unknown name.
+    "dnf": ["tigervnc-server-minimal", "xfce4-panel", "xfwm4", "xfdesktop", "xfce4-settings",
             "xfce4-terminal", "dbus-daemon", "xsetroot", "xset", "xdpyinfo", "xprop", "xorg-x11-xauth", "setxkbmap",
             "dejavu-sans-fonts"],
     "pacman": ["tigervnc", "xfce4-panel", "xfwm4", "xfdesktop", "xfce4-settings", "xfce4-terminal", "dbus",
